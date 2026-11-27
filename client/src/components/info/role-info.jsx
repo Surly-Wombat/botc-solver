@@ -16,19 +16,21 @@ import Ravenkeeper from './role-info/ravenkeeper';
 export default function RoleInfo({ players, onChange }) {
     const [role, setRole] = useState("washerwoman");
     const [info, setInfo] = useState({});
+    const [summary, setSummary] = useState("");
 
     useEffect(() => {
-        onChange({ role: "washerwoman", info: {} });
+        onChange({ role: "washerwoman", info: {}, summary: "" });
     }, []);
 
     function handleRoleChange(e) {
         setRole(e.target.value);
-        onChange({ role: e.target.value, info });
+        onChange({ role: e.target.value, info, summary });
     }
 
     function handleInfoChange(value) {
-        setInfo(value);
-        onChange({ role, info: value });
+        setInfo(value.info);
+        setSummary(`You got info: ${value.summary}`);
+        onChange({ role, info: value.info, summary: `You got info: ${value.summary}` });
     }
 
     function renderRoleInfo(role) {

@@ -6,12 +6,12 @@ export default function Chef({ onChange }) {
     const [pairs, setPairs] = useState(0);
 
     useEffect(() => {
-        onChange({ pairs: 0 });
+        onChange({ info: { pairs: 0 }, summary: "There are 0 pairs of evil players" });
     }, []);
 
     function handlePairsChange(e) {
         setPairs(e.target.value);
-        onChange({ pairs: e.target.value });
+        onChange({ info: { pairs: e.target.value }, summary: `There are ${e.target.value} pairs of evil players` });
     }
     
     return (

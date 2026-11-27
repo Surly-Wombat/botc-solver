@@ -9,17 +9,17 @@ export default function SocialRead({ players, onChange }) {
     const [trust, setTrust] = useState(false);
 
     useEffect(() => {
-        onChange({player: 0, trust: false});
+        onChange({player: 1, trust: false, summary: `You do not trust ${players[1]}`});
     }, []);
 
     function handlePlayerChange(e) {
         setPlayer(e.target.value);
-        onChange({player: e.target.value, trust});
+        onChange({player: e.target.value, trust, summary: `You ${trust ? "trust" : "do not trust"} ${players[e.target.value]}`});
     }
 
     function handleTrustChange(e) {
         setTrust(e.target.checked);
-        onChange({player, trust: e.target.checked});
+        onChange({player, trust: e.target.checked, summary: `You ${e.target.checked ? "trust" : "do not trust"} ${players[player]}`});
     }
     
     return (

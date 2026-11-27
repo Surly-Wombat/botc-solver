@@ -12,27 +12,32 @@ export default function Washerwoman({ players, onChange }) {
     const [none, setNone] = useState(false);
 
     useEffect(() => {
-        onChange({ player1: 1, player2: 2, role: "butler", none: false });
+        onChange({ info: { player1: 1, player2: 2, role: "butler", none: false }, summary: getSummary(1, 2, "butler", false) });
     }, []);
 
     function handlePlayer1Change(e) {
         setPlayer1(e.target.value);
-        onChange({ player1: e.target.value, player2, role, none });
+        onChange({ info: { player1: e.target.value, player2, role, none }, summary: getSummary(e.target.value, player2, role, none) });
     }
 
     function handlePlayer2Change(e) {
         setPlayer2(e.target.value);
-        onChange({ player1, player2: e.target.value, role, none });
+        onChange({ info: { player1, player2: e.target.value, role, none }, summary: getSummary(player1, e.target.value, role, none) });
     }
 
     function handleRoleChange(e) {
         setRole(e.target.value);
-        onChange({ player1, player2, role: e.target.value, none });
+        onChange({ info: { player1, player2, role: e.target.value, none }, summary: getSummary(player1, player2, e.target.value, none) });
     }
 
     function handleNoneChange(e) {
         setNone(e.target.checked);
-        onChange({ player1, player2, role, none: e.target.checked });
+        onChange({ info: { player1, player2, role, none: e.target.checked }, summary: getSummary(player1, player2, role, e.target.checked) });
+    }
+
+    function getSummary(p1, p2, r, n) {
+        if(n) return "There are no outsiders in play";
+        return `${players[p1]} or ${players[p2]} is the ${r}`;
     }
     
     return (

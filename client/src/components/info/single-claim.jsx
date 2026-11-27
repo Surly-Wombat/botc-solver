@@ -10,17 +10,17 @@ export default function SingleClaim({ players, onChange }) {
     const [role, setRole] = useState("washerwoman");
 
     useEffect(() => {
-        onChange({ player: 1, role: "washerwoman" });
+        onChange({ player: 1, role: "washerwoman", summary: `${players[1]} claims washerwoman` });
     }, []);
 
     function handlePlayerChange(e) {
         setPlayer(e.target.value);
-        onChange({ player: e.target.value, role });
+        onChange({ player: e.target.value, role, summary: `${players[e.target.value]} claims ${role}` });
     }
 
     function handleRoleChange(e) {
         setRole(e.target.value);
-        onChange({ player, role: e.target.value });
+        onChange({ player, role: e.target.value, summary: `${players[player]} claims ${e.target.value}` });
     }
 
     return (

@@ -10,17 +10,17 @@ export default function Ravenkeeper({ players, onChange }) {
     const [role, setRole] = useState("washerwoman");
 
     useEffect(() => {
-        onChange({ player: 1, role: "washerwoman" });
+        onChange({ info: { player: 1, role: "washerwoman" }, summary: `${players[1]} is the washerwoman` });
     }, []);
 
     function handlePlayerChange(e) {
         setPlayer(e.target.value);
-        onChange({ player: e.target.value, role });
+        onChange({ info: { player: e.target.value, role }, summary: `${players[e.target.value]} is the ${role}` });
     }
 
     function handleRoleChange(e) {
         setRole(e.target.value);
-        onChange({ player, role: e.target.value });
+        onChange({ info: { player, role: e.target.value }, summary: `${players[player]} is the ${e.target.value}` });
     }
     
     return (

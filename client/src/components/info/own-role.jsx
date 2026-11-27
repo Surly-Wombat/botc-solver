@@ -8,12 +8,12 @@ export default function OwnRole({ onChange }) {
     const [role, setRole] = useState("washerwoman");
 
     useEffect(() => {
-        onChange({ role: "washerwoman" });
+        onChange({ role: "washerwoman", summary: "You are the washerwoman" });
     }, []);
 
     function handleRoleChange(e) {
         setRole(e.target.value);
-        onChange({ role: e.target.value });
+        onChange({ role: e.target.value, summary: `You are the ${e.target.value}` });
     }
 
     return (

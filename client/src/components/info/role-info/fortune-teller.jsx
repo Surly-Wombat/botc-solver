@@ -10,22 +10,22 @@ export default function FortuneTeller({ players, onChange }) {
     const [demon, setDemon] = useState(false);
 
     useEffect(() => {
-        onChange({ player1: 1, player2: 2, demon: false });
+        onChange({ info: { player1: 1, player2: 2, demon: false }, summary: `Got a no on ${players[1]} and ${players[2]} (Fortune Teller)` });
     }, []);
 
     function handlePlayer1Change(e) {
         setPlayer1(e.target.value);
-        onChange({ player1: e.target.value, player2, demon });
+        onChange({ info: { player1: e.target.value, player2, demon }, summary: `Got a ${demon ? "yes" : "no"} on ${players[e.target.value]} and ${players[player2]} (Fortune Teller)` });
     }
 
     function handlePlayer2Change(e) {
         setPlayer2(e.target.value);
-        onChange({ player1, player2: e.target.value, demon });
+        onChange({ info: { player1, player2: e.target.value, demon }, summary: `Got a ${demon ? "yes" : "no"} on ${players[player1]} and ${players[e.target.value]} (Fortune Teller)` });
     }
 
     function handleDemonChange(e) {
         setDemon(e.target.checked);
-        onChange({ player1, player2, demon: e.target.checked });
+        onChange({ info: { player1, player2, demon: e.target.checked }, summary: `Got a ${e.target.checked ? "yes" : "no"} on ${players[player1]} and ${players[player2]} (Fortune Teller)` });
     }
     
     return (

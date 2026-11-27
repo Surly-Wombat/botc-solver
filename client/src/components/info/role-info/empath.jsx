@@ -6,12 +6,12 @@ export default function Empath({ onChange }) {
     const [neighbors, setNeighbors] = useState(0);
 
     useEffect(() => {
-        onChange({ neighbors: 0 });
+        onChange({ info: { neighbors: 0 }, summary: "0 neighbors are evil (Empath)" });
     }, []);
 
     function handleNeighborsChange(e) {
         setNeighbors(e.target.value);
-        onChange({ neighbors: e.target.value });
+        onChange({ info: { neighbors: e.target.value }, summary: `${e.target.value} neighbors are evil (Empath)` });
     }
     
     return (

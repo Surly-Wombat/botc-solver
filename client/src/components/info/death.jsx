@@ -8,12 +8,12 @@ export default function Death({ players, onChange }) {
     const [deadPlayer, setDeadPlayer] = useState(0);
 
     useEffect(() => {
-        onChange({ player: 0 });
+        onChange({ player: 0, summary: `${players[0]} died` });
     },[]);
 
     function handlePlayerChange(e) {
         setDeadPlayer(e.target.value);
-        onChange({ player: e.target.value });
+        onChange({ player: e.target.value, summary: `${players[e.target.value]} died` });
     }
 
     return (

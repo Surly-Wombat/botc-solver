@@ -10,17 +10,17 @@ export default function MultipleClaim({ players, onChange }) {
     const [roles, setRoles] = useState([]);
 
     useEffect(() => {
-        onChange({ player: 1, roles: [] });
+        onChange({ player: 1, roles: [], summary: "" });
     }, []);
 
     function handlePlayerChange(e) {
         setPlayer(e.target.value);
-        onChange({ player: e.target.value, roles });
+        onChange({ player: e.target.value, roles, summary: `${players[e.target.value]} claims ${roles.join(", ")}` });
     }
 
     function handleRoleChange(value) {
         setRoles(value);
-        onChange({ player, roles: value });
+        onChange({ player, roles: value, summary: `${players[player]} claims ${value.join(", ")}` });
     }
 
     return (

@@ -18,24 +18,26 @@ export default function InfoClaim({ players, onChange }) {
     const [claimer, setClaimer] = useState(1);
     const [role, setRole] = useState("washerwoman");
     const [info, setInfo] = useState({});
+    const [summary, setSummary] = useState("");
 
     useEffect(() => {
-        onChange({ claimer: 1, role: "washerwoman", info: {} });
+        onChange({ claimer: 1, role: "washerwoman", info: {}, summary: "" });
     }, []);
 
     function handleClaimerChange(e) {
         setClaimer(e.target.value);
-        onChange({ claimer: e.target.value, role, info });
+        onChange({ claimer: e.target.value, role, info, summary: `${players[e.target.value]} claims info: ${summary}` });
     }
 
     function handleRoleChange(e) {
         setRole(e.target.value);
-        onChange({ claimer, role: e.target.value, info });
+        onChange({ claimer, role: e.target.value, info, summary: `${players[claimer]} claims info: ${summary}` });
     }
 
     function handleInfoChange(value) {
-        setInfo(value);
-        onChange({ claimer, role, info: value });
+        setInfo(value.info);
+        setSummary(value.summary)
+        onChange({ claimer, role, info: value, summary: `${players[claimer]} claims info: ${value.summary}` });
     }
 
     function renderRoleInfo(role) {
