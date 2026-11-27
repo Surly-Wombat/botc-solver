@@ -1,12 +1,64 @@
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
+
+import Button from 'react-bootstrap/Button';
+import Modal from 'react-bootstrap/Modal';
+
+import InfoDisplay from '../components/info-display';
+import NewInfo from '../components/new-info';
 
 export default function Solver() {
     const location = useLocation();
 
-    const playerCount = location.state.playerCount;
-    const playerNames = location.state.playerNames;
-    
+    const players = location.state.players;
+
+    const [info, setInfo] = useState([]);
+    const [show, setShow] = useState(false);
+
+    function renderInfo(info) {
+        const res = [];
+        info.forEach((value) => {
+            res.push(<InfoDisplay id={value.id} day={value.day} summary={value.summary} onDelete={handleDelete} />);
+        });
+        return res;
+    }
+
+    function handleNewInfo(newInfo) {
+        const temp = [...info];
+        temp.push(newInfo);
+        setInfo(temp);
+        setShow(false);
+    }
+
+    function handleDelete(id) {
+        const newInfo = [...info];
+        for(let i = 0; i < newInfo.length; i++) {
+            if(newInfo[i].id !== id) continue;
+            newInfo.splice(i, 1);
+            setInfo(newInfo);
+            break;
+        }
+    }
+
     return (
-        <div>Solver</div>
+        <div id="solver">
+            <div id="previous-info">
+                <table>
+                    <thead>
+                        <th>Day</th>
+                        <th>Summary</th>
+                        <th> </th>
+                    </thead>
+                    <tbody>{renderInfo(info)}</tbody>
+                </table>
+                <Button variant="secondary" onClick={() => setShow(true)}>+ Add New Info</Button>
+
+                <Modal show={show} onHide={() => setShow(false)} centered scrollable animation={false} size="lg" backdrop="static">
+                    <Modal.Header closeButton></Modal.Header>
+                    <Modal.Body><NewInfo players={players} onSubmit={handleNewInfo} /></Modal.Body>
+                </Modal>
+            </div>
+            <div id="conclusions"></div>
+        </div>
     )
 }

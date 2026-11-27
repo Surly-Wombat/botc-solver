@@ -15,7 +15,7 @@ import InfoClaim from './info/info-claim';
 import SocialRead from './info/social-read';
 import VirginSurvival from './info/virgin-survival';
 
-export default function NewInfo({ players }) {
+export default function NewInfo({ players, onSubmit }) {
     const [day, setDay] = useState(1);
     const [type, setType] = useState("");
     const [details, setDetails] = useState({});
@@ -55,6 +55,7 @@ export default function NewInfo({ players }) {
         const data = {id, day, type, details};
         // TODO: Send info to server
         // TODO: Move new info to "previous info" section on solver page
+        onSubmit({ id, day, summary: details.summary });
     }
 
     return (
@@ -83,7 +84,7 @@ export default function NewInfo({ players }) {
                     <option value="execution">Death (Execution)</option>
                     <option value="death">Death (Nighttime)</option>
                     <option value="no-death">No Death</option>
-                    <option value="virgin-death">Hard Confirmation (Virgin Death)</option>
+                    <option value="virgin-death">Virgin Death</option>
                     <option value="slayer">Slayer Shot</option>
                     <option value="single-claim">Role Claim (Single)</option>
                     <option value="multiple-claim">Role Claim (Multiple)</option>

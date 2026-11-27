@@ -51,7 +51,7 @@ export default function PlayerInput() {
         const gameID = Math.random().toString(36).substring(2, 13);
         document.cookie = `gameID=${gameID}`;
         // TODO: Send info to server
-        navigate('/solver', { state: {playerCount, playerNames: names}});
+        navigate('/solver', { state: {players: names}});
     }
 
     return (
