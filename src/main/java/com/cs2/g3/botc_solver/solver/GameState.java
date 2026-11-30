@@ -3,7 +3,7 @@
 // Fully represents all players, claims, and public game info
 // To be given to the Z3 solver
 
-package botcSolver;
+package com.cs2.g3.botc_solver.solver;
 
 import java.util.*;
 

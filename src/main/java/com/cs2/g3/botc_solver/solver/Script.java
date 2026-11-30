@@ -1,4 +1,6 @@
 // TODO
+package com;
+
 public class Script {
     private List<Role> roles;
     private SetupRules setupRules;

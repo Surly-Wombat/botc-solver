@@ -1,3 +1,4 @@
+package com.cs2.g3.botc_solver.solver;
 import java.util.*;
 
 // TODO: see how we're going to import this to Z3

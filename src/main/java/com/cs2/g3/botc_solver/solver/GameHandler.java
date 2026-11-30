@@ -1,3 +1,4 @@
+package com.cs2.g3.botc_solver.solver;
 public class GameHandler {
     private final GameState gameState;
     private final GameSolver gameSolver;

@@ -1,3 +1,4 @@
+package com.cs2.g3.botc_solver.solver.constraint_translation;
 public class GameSolver implements AutoCloseable {
     private final Context ctx;
     private final Solver solver;
