@@ -3,8 +3,6 @@
 // Fully represents all players, claims, and public game info
 // To be given to the Z3 solver
 
-package botcSolver;
-
 import java.util.*;
 
 public class GameState {

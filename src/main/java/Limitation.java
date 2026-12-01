@@ -1,114 +1,51 @@
-import java.util.*;
+import com.microsoft.z3.BoolExpr;
 
-// TODO: see how we're going to import this to Z3
-// this might be dead weight? depending on how Z3 works
+import java.util.List;
+import java.util.Objects;
 
-/* === LIMITATION ===
- * this class represents how to apply a possible piece of "TRUE" information
- * to tell whether a gamestate is possible or not
- * e.g. if you think you're the empath and you get a 1 on N2
- * we can represent this as a tree:
- * (any (my role is the DRUNK)
- *      (all (my role is the EMPATH)
- *           (any (on N2 I am Poisoined)
- *                (all (Alice reads Good) (Bob reads Evil)
- *                (all (Alice reads Evil) (Bob reads Good))))))
- */
-public class Limitation {
-    /* TODO:
-     * connect rest of project with placeholder classes:
-     * Predicate, GameState
-     */
-    
-    private enum Type {
-        LEAF, ANY, ALL
-    }
+/** A generic boolean limitation tree. */
+public final class Limitation {
+    public enum Operator { AND, OR, EXPRESSION }
 
-    private final Type type;
-    // ANY or ALL of children. ignored for leaf node.
+    private final Operator operator;
     private final List<Limitation> children;
-    // actual predicate to apply. only for leaf node.
-    private final Predicate pred;
+    private final BoolExpr expression;
 
-    // private constructor
-    private Limitation(Type type,
-                       List<Limitation> children,
-                       Predicate pred) {
-        this.type = type;
-        this.children = children;
-        this.pred = pred;
-    }
-
-    // public special-case constructors
-    public static Limitation any(Limitation... children) {
-        return new Limitation(Type.ANY,
-                              Arrays.asList(children),
-                              null);
+    private Limitation(Operator operator, List<Limitation> children, BoolExpr expression) {
+        this.operator = operator;
+        this.children = List.copyOf(children);
+        this.expression = expression;
     }
 
     public static Limitation all(Limitation... children) {
-        return new Limitation(Type.ALL,
-                              Arrays.asList(children),
-                              null);
+        return all(List.of(children));
     }
 
-    public static Limitation leaf(Predicate pred) {
-        return new Limitation(Type.LEAF,
-                              null,
-                              pred);
+    public static Limitation any(Limitation... children) {
+        return any(List.of(children));
     }
 
-    // test state
-    public boolean test(GameState state) {
-        switch (type) {
-        case ANY:
-            for (Limitation child : children) {
-                if (child.test(state)) {
-                    return true;
-                }
-            }
-            return false;
-            
-        case ALL:
-            for (Limitation child : children) {
-                if (!child.test(state)) {
-                    return false;
-                }
-            }
-            return true;
-            
-        case LEAF:
-            return pred.test(state);
-            
-        default:
-            throw new AssertionError("Unknown limitation type: " + type);
+    public static Limitation all(List<Limitation> children) {
+        return branch(Operator.AND, children);
+    }
+
+    public static Limitation any(List<Limitation> children) {
+        return branch(Operator.OR, children);
+    }
+
+    public static Limitation expression(BoolExpr expression) {
+        return new Limitation(Operator.EXPRESSION, List.of(), Objects.requireNonNull(expression, "expression"));
+    }
+
+    private static Limitation branch(Operator operator, List<Limitation> children) {
+        Objects.requireNonNull(children, "children");
+        if (children.stream().anyMatch(Objects::isNull)) {
+            throw new IllegalArgumentException("Limitation children must not contain null");
         }
+        return new Limitation(operator, children, null);
     }
-    
-    @Override
-    public String toString() {
-        switch (type) {
-        case ANY:
-            String out = "(any ";
-            for (Limitation child : children) {
-                out += child.toString();
-            }
-            out += ")";
-            return out;
-            
-        case ALL:
-            String out = "(all ";
-            for (Limitation child : children) {
-                out += child.toString();
-            }
-            out += ")";
-            return out;
-            
-        case LEAF:
-            return "(" + pred.toString() + ")";
 
-        default:
-            throw new AssertionError("Unknown limitation type: " + type);
-        }
-    }
+    public Operator operator() { return operator; }
+    public List<Limitation> children() { return children; }
+    public BoolExpr expression() { return expression; }
 }

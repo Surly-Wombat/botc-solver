@@ -1,9 +1,12 @@
+import java.util.List;
+import java.util.Map;
+
 // TODO
 public class Script {
     private List<Role> roles;
     private SetupRules setupRules;
 }
 
-public class SetupRules {
+class SetupRules {
     private Map<RoleType, Integer> characterCounts;
 }

@@ -2,8 +2,6 @@
 // === Day ===
 //This class stores public information associated with a particular day.
 
-package botcSolver;
-
 import java.util.*;
 
 public class Day {

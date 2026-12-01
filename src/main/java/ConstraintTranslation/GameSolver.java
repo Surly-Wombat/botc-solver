@@ -1,63 +1,42 @@
-public class GameSolver implements AutoCloseable {
-    private final Context ctx;
+import com.microsoft.z3.BoolExpr;
+import com.microsoft.z3.Context;
+import com.microsoft.z3.Model;
+import com.microsoft.z3.Solver;
+import com.microsoft.z3.Status;
+
+import java.util.Objects;
+
+/** Applies generic limitation trees to a Z3 solver. */
+public final class GameSolver implements AutoCloseable {
     private final Solver solver;
+    private boolean closed;
 
-    private final List<PredicateGenerator> generators;
-
-    public GameSolver() {
-        this.ctx = new Context();
-        this.solver = new Solver();
+    public GameSolver(Context context) {
+        solver = Objects.requireNonNull(context, "context").mkSolver();
     }
 
-    // helpers
-
-    public String getPlayerRoleMap(int playerPos, string roleID) {
-        return "p" + playerPos + "_" + roleID;
+    public void addConstraint(BoolExpr constraint) {
+        ensureOpen();
+        solver.add(Objects.requireNonNull(constraint, "constraint"));
     }
-
-    public ArrayList<String> getPlayerAllRoles(int playerPos) {
-        // TODO
-    }
-
-    // botc rules
-
-    public void mkSetupPreds(list<String> roleIDs,
-                             Map<RoleType, Integer> countOfEach,
-                             int numPlayers) {
-        for (int i = 0; i < numPlayers; i++) {
-            ArrayList<String> allRoles = getPlayerAllRoles(i);
-            
-            ctx.mkOr(allRoles.toArray(new String[]));
-            ctx.mkAtMost(1, allRoles.toArray(new String[]));
-        }
-        // TODO: add support for the Baron
-        
-    }
-
-    // solver add rules
-
-    public void addPredicate(BoolExpr predicate) {
-        solver.add(predicate);
-    }
-
-    public void addPredicates(List<BoolExpr> predicates) {
-        solver.add(predicates.toArray(new BoolExpr[0]));
-    }
-
-    // solver get info
 
     public Status check() {
+        ensureOpen();
         return solver.check();
     }
 
+    /** The model is available after a satisfiable check. */
     public Model getModel() {
+        ensureOpen();
         return solver.getModel();
     }
 
-    // other stuff
-    
+    private void ensureOpen() {
+        if (closed) throw new IllegalStateException("GameSolver is closed");
+    }
+
     @Override
     public void close() {
-        ctx.close();
+        closed = true;
     }
 }

@@ -8,7 +8,7 @@ import java.util.*;
  * complete with its containing limitation and the originating player
  * think of this as "Alice said she's the Washerwoman and that either Bob or Charlie are the Empath"
  * maybe Alice is telling the truth. maybe she's lying
- * drunk/poisoning is handled in Limitation
+ * game rules and drunk/poisoning effects are translated by GameHandler
  */
 public class Information {
     private final Player origin;
@@ -19,6 +19,10 @@ public class Information {
                         Limitation limit) {
         this.origin = origin;
         this.limit = limit;
+    }
+
+    public Limitation getLimitation() {
+        return limit;
     }
 
     @Override
