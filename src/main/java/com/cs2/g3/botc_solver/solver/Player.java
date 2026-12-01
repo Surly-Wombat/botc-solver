@@ -1,7 +1,3 @@
-package botcSolver;
-
-import java.util.*;
-
 /* === PLAYER ===
  * This class represents a person playing the game and the claims they have made.
  *

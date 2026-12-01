@@ -1,8 +1,9 @@
+package com.cs2.g3.botc_solver.solver;
+
 import java.util.List;
 import java.util.Map;
 
-// TODO
-package com;
+import com.cs2.g3.botc_solver.enums.RoleType;
 
 public class Script {
     private List<Role> roles;
