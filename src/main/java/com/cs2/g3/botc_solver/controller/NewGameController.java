@@ -11,7 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cs2.g3.botc_solver.service.GameService;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 @RestController
 @RequestMapping("/new-game")
@@ -31,4 +32,4 @@ public class NewGameController {
 	
 }
 
-record NewGameRequest(@Size(min = 5, max = 13, message="Player count is missing or invalid") int playerCount) {}
+record NewGameRequest(@Min(value=5, message="Player count is missing or invalid") @Max(value=13, message="Player count is missing or invalid") int playerCount) {}

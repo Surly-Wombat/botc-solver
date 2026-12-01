@@ -45,13 +45,28 @@ export default function PlayerInput() {
         return players;
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
         const names = playerNames.slice(0, playerCount);
         const gameID = Math.random().toString(36).substring(2, 13);
-        document.cookie = `gameID=${gameID}`;
-        // TODO: Send info to server
-        navigate('/solver', { state: {players: names}});
+        document.cookie = `gameId=${gameID}; path=/`;
+        
+        try {
+            const request = {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ playerCount })
+            }
+            const response = await fetch('http://localhost:8080/new-game', request);
+            
+            if(response.status == 201) navigate('/solver', { state: {players: names}});
+            else console.error(`Error creating new game: ${response.error}`);
+        } catch(err) {
+            console.error(`Error creating new game: ${err}`);
+        }
     }
 
     return (
