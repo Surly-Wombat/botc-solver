@@ -49,13 +49,26 @@ export default function NewInfo({ players, onSubmit }) {
         }
     }
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
         const id = Math.random().toString(36).substring(2, 13);
-        const data = {id, day, type, details};
-        // TODO: Send info to server
-        // TODO: Move new info to "previous info" section on solver page
-        onSubmit({ id, day, summary: details.summary });
+        
+        try {
+            const request = {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({id, day, type, details})
+            }
+            const response = await fetch('http://localhost:8080/info', request);
+            
+            if(response.status == 201) onSubmit({ id, day, summary: details.summary });
+            else console.error(`Error creating new game: ${response.error}`);
+        } catch(err) {
+            console.error(`Error creating new game: ${err}`);
+        }
     }
 
     return (

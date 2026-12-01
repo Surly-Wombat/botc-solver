@@ -12,7 +12,7 @@ import java.util.*;
  * e.g. Alice's claims are Soldier (), Chef (N1: 1), Empath (N1: 0, N2: 1)
  */
 
-package botcSolver;
+package com.cs2.g3.botc_solver.solver;
 
 import java.util.*;
 

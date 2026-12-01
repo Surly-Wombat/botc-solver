@@ -7,7 +7,7 @@
  * this assumption could be relaxed
  */
 
-package botcSolver;
+package com.cs2.g3.botc_solver.solver;
 
 import java.util.*;
 

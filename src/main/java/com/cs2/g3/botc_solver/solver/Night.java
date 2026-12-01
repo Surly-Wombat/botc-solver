@@ -2,7 +2,7 @@
 // === Night ===
 //This class stores public information associated with a particular night.
 
-package botcSolver;
+package com.cs2.g3.botc_solver.solver;
 
 import java.util.*;
 

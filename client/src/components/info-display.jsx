@@ -9,10 +9,26 @@ import { faTrashCan } from '@fortawesome/free-solid-svg-icons'
 export default function InfoDisplay({ id, day, summary, onDelete }) {
     const [show, setShow] = useState(false);
 
-    function handleDelete() {
-        // Handle delete
-        onDelete(id);
-        setShow(false);
+    async function handleDelete() {
+        try {
+            const request = {
+                method: 'DELETE',
+                credentials: 'include',
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ id })
+            }
+            const response = await fetch('http://localhost:8080/info', request);
+            
+            if(response.status == 204) {
+                onDelete(id);
+                setShow(false);
+            }
+            else console.error(`Error deleting data: ${response.error}`);
+        } catch(err) {
+            console.error(`Error deleting data: ${err}`);
+        }
     }
 
     return (
