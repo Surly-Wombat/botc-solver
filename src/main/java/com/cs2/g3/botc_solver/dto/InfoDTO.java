@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
-public class Info {
+public class InfoDTO {
 	@NotBlank(message="ID is missing")
 	public String id;
 	
@@ -20,7 +20,7 @@ public class Info {
 	
 	public Map<String, Object> details;
 	
-	public Info(String id, int day, String type, Map<String, Object> details) {
+	public InfoDTO(String id, int day, String type, Map<String, Object> details) {
 		this.id = id;
 		this.day = day;
 		this.type = InfoType.fromID(type);

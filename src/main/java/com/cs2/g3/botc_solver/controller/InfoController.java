@@ -9,7 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.cs2.g3.botc_solver.dto.Info;
+import com.cs2.g3.botc_solver.dto.InfoDTO;
+import com.cs2.g3.botc_solver.service.InfoService;
 
 import jakarta.validation.Valid;
 
@@ -17,16 +18,22 @@ import jakarta.validation.Valid;
 @RequestMapping("/info")
 public class InfoController {
 
+	private final InfoService infoService;
+	
+	public InfoController(InfoService infoService) {
+		this.infoService = infoService;
+	}
+	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public void createNewInfo(@CookieValue(name = "gameId") String id, @Valid @RequestBody Info info) {
-		// TODO: add new info to database
+	public void createNewInfo(@CookieValue(name = "gameId") String id, @Valid @RequestBody InfoDTO info) {
+		infoService.addInfo(id, info);
 	}
 	
 	@DeleteMapping
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteInfo(@CookieValue(name = "gameId") String id, @Valid @RequestBody InfoDeleteRequest data) {
-		// TODO: delete info from database
+		infoService.deleteInfo(data.id());
 	}
 	
 }

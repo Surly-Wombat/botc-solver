@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.cs2.g3.botc_solver.service.GameService;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 
@@ -15,10 +17,16 @@ import jakarta.validation.constraints.Size;
 @RequestMapping("/new-game")
 public class NewGameController {
 
+	private final GameService gameService;
+	
+	public NewGameController(GameService gameService) {
+		this.gameService = gameService;
+	}
+	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
 	public void createNewGame(@CookieValue(name = "gameId") String id, @Valid @RequestBody NewGameRequest data) {
-		// TODO: add new game to database
+		gameService.createGame(id, data.playerCount());
 	}
 	
 }
