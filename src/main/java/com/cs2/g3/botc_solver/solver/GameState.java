@@ -7,8 +7,24 @@ package com.cs2.g3.botc_solver.solver;
 
 import java.util.*;
 
+import com.cs2.g3.botc_solver.enums.RoleType;
+
 public class GameState {
 
+	private static int[][] roleTypeCounts = {
+			{3, 0, 1, 1},
+			{3, 1, 1, 1},
+			{5, 0, 1, 1},
+			{5, 1, 1, 1},
+			{5, 2, 1, 1},
+			{7, 0, 2, 1},
+			{7, 1, 2, 1},
+			{7, 2, 2, 1},
+			{9, 0, 3, 1},
+			{9, 1, 3, 1},
+			{9, 2, 3, 1}
+	};
+	
     private ArrayList<Player> players;
     private ArrayList<Day> dayInfo;
     private ArrayList<Night> nightInfo;
@@ -27,6 +43,16 @@ public class GameState {
         players = new ArrayList<>();
         dayInfo = new ArrayList<>();
         nightInfo = new ArrayList<>();
+    }
+    
+    public EnumMap<RoleType, Integer> getRoleTypeCounts() {
+    	EnumMap<RoleType, Integer> counts = new EnumMap<RoleType, Integer>(RoleType.class);
+    	
+    	int[] countsArr = roleTypeCounts[numPlayers-5];
+    	for(int i = 0; i < RoleType.values().length; i++) {
+    		counts.put(RoleType.values()[i], countsArr[i]);
+    	}
+    	return counts;
     }
 
     // === PLAYER MANAGEMENT ===

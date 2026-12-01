@@ -1,10 +1,19 @@
+package com.cs2.g3.botc_solver.solver.GameHandler;
+
 import com.microsoft.z3.Model;
+import com.cs2.g3.botc_solver.enums.Role;
+import com.cs2.g3.botc_solver.enums.RoleType;
+import com.cs2.g3.botc_solver.solver.GameState;
+import com.cs2.g3.botc_solver.solver.Information;
+import com.cs2.g3.botc_solver.solver.Limitation;
+import com.cs2.g3.botc_solver.solver.constraint_translation.GameSolver;
 import com.microsoft.z3.BoolExpr;
 import com.microsoft.z3.Context;
 import com.microsoft.z3.Status;
 
 import java.util.Objects;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -12,8 +21,6 @@ import java.util.HashMap;
 
 /** Builds BotC limitations from game facts and delegates solving to GameSolver. */
 public final class GameHandler implements AutoCloseable {
-    public record RoleSpec(String id, RoleType type) { }
-
     private final GameState gameState;
     private final Context context;
     private final GameSolver gameSolver;
@@ -30,8 +37,8 @@ public final class GameHandler implements AutoCloseable {
 
     /** Convert the setup facts in the game state into a shared limitation tree. */
     public void addSetupConstraints() {
-        int playerCount = gameState.playerCount();
-        List<String> roleIds = gameState.roles().stream().map(RoleSpec::id).toList();
+        int playerCount = gameState.getNumPlayers();
+        List<String> roleIds = Arrays.stream(Role.values()).map(Role::getID).toList();
         if (roleIds.isEmpty()) throw new IllegalStateException("Game setup has no roles");
         if (roleIds.stream().distinct().count() != roleIds.size()) {
             throw new IllegalStateException("Game setup role ids must be unique");
@@ -39,7 +46,8 @@ public final class GameHandler implements AutoCloseable {
 
         List<Limitation> setup = new ArrayList<>();
         for (int player = 0; player < playerCount; player++) {
-            BoolExpr[] choices = roleIds.stream().map(roleId -> assignment(player, roleId))
+            final int currPlayer = player;
+        	BoolExpr[] choices = roleIds.stream().map(roleId -> assignment(currPlayer, roleId))
                     .toArray(BoolExpr[]::new);
             setup.add(Limitation.expression(context.mkAnd(context.mkOr(choices), context.mkAtMost(choices, 1))));
         }
@@ -50,11 +58,11 @@ public final class GameHandler implements AutoCloseable {
         }
 
         Map<RoleType, List<String>> roleIdsByType = new EnumMap<>(RoleType.class);
-        for (RoleSpec role : gameState.roles()) {
-            roleIdsByType.computeIfAbsent(role.type(), ignored -> new ArrayList<>()).add(role.id());
+        for (Role role : Role.values()) {
+            roleIdsByType.computeIfAbsent(role.getType(), ignored -> new ArrayList<>()).add(role.getID());
         }
         for (RoleType roleType : RoleType.values()) {
-            Integer expected = gameState.roleTypeCounts().get(roleType);
+            Integer expected = gameState.getRoleTypeCounts().get(roleType);
             if (expected == null) {
                 throw new IllegalStateException("Game setup is missing a count for " + roleType);
             }
