@@ -5,6 +5,8 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../../player-select';
 import RoleSelect from '../../role-select';
 
+import getRoleName from '../../../helpers/role-name';
+
 export default function Washerwoman({ players, onChange }) {
     const [player1, setPlayer1] = useState("1");
     const [player2, setPlayer2] = useState("2");
@@ -37,7 +39,7 @@ export default function Washerwoman({ players, onChange }) {
 
     function getSummary(p1, p2, r, n) {
         if(n) return "There are no outsiders in play";
-        return `${players[p1]} or ${players[p2]} is the ${r}`;
+        return `${players[p1]} or ${players[p2]} is the ${getRoleName(r)}`;
     }
     
     return (

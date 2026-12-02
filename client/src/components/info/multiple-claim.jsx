@@ -5,6 +5,8 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 import RoleMultiSelect from '../role-multi-select';
 
+import getRoleName from '../../helpers/role-name';
+
 export default function MultipleClaim({ players, onChange }) {
     const [player, setPlayer] = useState("1");
     const [roles, setRoles] = useState([]);
@@ -15,12 +17,12 @@ export default function MultipleClaim({ players, onChange }) {
 
     function handlePlayerChange(e) {
         setPlayer(e.target.value);
-        onChange({ player: e.target.value, roles, summary: `${players[e.target.value]} claims ${roles.join(", ")}` });
+        onChange({ player: e.target.value, roles, summary: `${players[e.target.value]} claims ${roles.map(r => getRoleName(r)).join(", ")}` });
     }
 
     function handleRoleChange(value) {
         setRoles(value);
-        onChange({ player, roles: value, summary: `${players[player]} claims ${value.join(", ")}` });
+        onChange({ player, roles: value, summary: `${players[player]} claims ${value.map(r => getRoleName(r)).join(", ")}` });
     }
 
     return (
