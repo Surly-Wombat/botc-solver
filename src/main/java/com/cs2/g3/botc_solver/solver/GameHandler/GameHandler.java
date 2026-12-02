@@ -30,6 +30,7 @@ public final class GameHandler implements AutoCloseable {
     private final Context context;
     private final GameSolver gameSolver;
     private final Map<Assignment, BoolExpr> assignments = new HashMap<>();
+    private final Map<Integer, BoolExpr> redHerrings = new HashMap<>();
     private final List<Limitation> limitations = new ArrayList<>();
     
     private static final Logger log = LoggerFactory.getLogger(GameHandler.class);
@@ -87,6 +88,33 @@ public final class GameHandler implements AutoCloseable {
             setup.add(Limitation.expression(roles.isEmpty() ? context.mkBool(expected == 0)
                     : context.mkAnd(context.mkAtLeast(variables, expected), context.mkAtMost(variables, expected))));
         }
+        
+     // Red Herring constraints
+        BoolExpr[] redHerringVariables = new BoolExpr[playerCount];
+
+        for (int player = 0; player < playerCount; player++) {
+            BoolExpr redHerring = redHerring(player);
+            redHerringVariables[player] = redHerring;
+        }
+
+        // Exactly one Red Herring iff the Fortune Teller exists.
+        BoolExpr fortuneTellerExists = toExpression(roleExists(Role.FORTUNE_TELLER));
+
+        setup.add(Limitation.expression(
+            context.mkAnd(
+                context.mkImplies(
+                    fortuneTellerExists,
+                    context.mkAnd(
+                        context.mkAtLeast(redHerringVariables, 1),
+                        context.mkAtMost(redHerringVariables, 1)
+                    )
+                ),
+                context.mkImplies(
+                    context.mkNot(fortuneTellerExists),
+                    context.mkAtMost(redHerringVariables, 0)
+                )
+            )
+        ));
         addLimitation(Limitation.all(setup));
     }
 
@@ -134,6 +162,20 @@ public final class GameHandler implements AutoCloseable {
         }
 
         return Limitation.any(limitations);
+    }
+    
+    public Limitation playerIsRedHerring(int playerIndex) {
+        if (playerIndex < 0 || playerIndex >= gameState.getNumPlayers()) {
+            throw new IllegalArgumentException("Invalid player index");
+        }
+
+        return Limitation.expression(redHerring(playerIndex));
+    }
+    
+    public Limitation negate(Limitation limitation) {
+        return Limitation.expression(
+            context.mkNot(toExpression(limitation))
+        );
     }
 
     public Status solve() {
@@ -232,7 +274,15 @@ public final class GameHandler implements AutoCloseable {
         return assignments.computeIfAbsent(key, ignored -> context.mkBoolConst(
                 "player_" + playerIndex + "_role_" + roleId));
     }
-
+    
+    private BoolExpr redHerring(int playerIndex) {
+        return redHerrings.computeIfAbsent(
+            playerIndex,
+            ignored -> context.mkBoolConst(
+                "player_" + playerIndex + "_red_herring"
+            )
+        );
+    }
 
 	private BoolExpr toExpression(Limitation limitation) {
 	    return switch (limitation.operator()) {

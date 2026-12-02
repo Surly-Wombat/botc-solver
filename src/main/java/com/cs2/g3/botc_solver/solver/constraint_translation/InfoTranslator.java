@@ -216,8 +216,19 @@ public class InfoTranslator {
 				else return Limitation.all(p1, p2);
 			}
 		} else if(role == Role.FORTUNE_TELLER) {
-			// TODO
-			return null;
+			int player1 = Integer.parseInt((String) info.get("player1"));
+			int player2 = Integer.parseInt((String) info.get("player2"));
+			boolean demon = (boolean) info.get("demon");
+			
+			if(demon) {
+				Limitation p1 = (new PlayerRegistersDemonConstraint(player1)).getLimitation(handler);
+				Limitation p2 = (new PlayerRegistersDemonConstraint(player2)).getLimitation(handler);
+				return Limitation.any(p1, p2);
+			} else {
+				Limitation p1 = (new PlayerNotRegistersDemonConstraint(player1)).getLimitation(handler);
+				Limitation p2 = (new PlayerNotRegistersDemonConstraint(player2)).getLimitation(handler);
+				return Limitation.all(p1, p2);
+			}
 		} else if(role == Role.UNDERTAKER || role == Role.RAVENKEEPER) {
 			int player = Integer.parseInt((String) info.get("player"));
 			Role seenRole = Role.fromID((String) info.get("role"));
