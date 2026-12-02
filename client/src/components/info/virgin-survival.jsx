@@ -5,8 +5,8 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 
 export default function VirginSurvival({ players, onChange }) {
-    const [virgin, setVirgin] = useState(0);
-    const [nominator, setNominator] = useState(1);
+    const [virgin, setVirgin] = useState("0");
+    const [nominator, setNominator] = useState("1");
 
     useEffect(() => {
         onChange({ virgin: "0", nominator: "1", summary: `A claimed Virgin (You) is nominated by ${players[1]}, who does not die` });

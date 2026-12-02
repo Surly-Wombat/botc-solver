@@ -5,7 +5,7 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 
 export default function SocialRead({ players, onChange }) {
-    const [player, setPlayer] = useState(1);
+    const [player, setPlayer] = useState("1");
     const [trust, setTrust] = useState(false);
 
     useEffect(() => {

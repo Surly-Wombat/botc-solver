@@ -6,8 +6,8 @@ import PlayerSelect from '../../player-select';
 import RoleSelect from '../../role-select';
 
 export default function Washerwoman({ players, onChange }) {
-    const [player1, setPlayer1] = useState(1);
-    const [player2, setPlayer2] = useState(2);
+    const [player1, setPlayer1] = useState("1");
+    const [player2, setPlayer2] = useState("2");
     const [role, setRole] = useState("librarian");
 
     useEffect(() => {

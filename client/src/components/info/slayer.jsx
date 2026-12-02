@@ -5,8 +5,8 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 
 export default function Slayer({ players, onChange }) {
-    const [slayer, setSlayer] = useState(0);
-    const [target, setTarget] = useState(1);
+    const [slayer, setSlayer] = useState("0");
+    const [target, setTarget] = useState("1");
     const [died, setDied] = useState(false);
 
     useEffect(() => {

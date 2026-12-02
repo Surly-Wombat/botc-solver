@@ -5,7 +5,7 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 
 export default function Execution({ players, onChange }) {
-    const [execution, setExecution] = useState(0);
+    const [execution, setExecution] = useState("0");
 
     useEffect(() => {
         onChange({ player: "0", summary: `Town executed ${players[0]}` });

@@ -15,7 +15,7 @@ import Undertaker from './role-info/undertaker';
 import Ravenkeeper from './role-info/ravenkeeper';
 
 export default function InfoClaim({ players, onChange }) {
-    const [claimer, setClaimer] = useState(1);
+    const [claimer, setClaimer] = useState("1");
     const [role, setRole] = useState("washerwoman");
     const [info, setInfo] = useState({});
     const [summary, setSummary] = useState("");

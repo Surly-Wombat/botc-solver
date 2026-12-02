@@ -6,6 +6,7 @@ import Modal from 'react-bootstrap/Modal';
 
 import InfoDisplay from '../components/info-display';
 import NewInfo from '../components/new-info';
+import GamestateDisplay from '../components/gamestate-display';
 
 export default function Solver() {
     const location = useLocation();
@@ -14,6 +15,9 @@ export default function Solver() {
 
     const [info, setInfo] = useState([]);
     const [show, setShow] = useState(false);
+
+    const [data, setData] = useState({});
+    const [calculated, setCalculated] = useState(false);
 
     function renderInfo(info) {
         const res = [];
@@ -50,10 +54,16 @@ export default function Solver() {
                 }
             }
             const response = await fetch('http://localhost:8080/gamestates', request);
-            
             console.log(response);
-            const data = await response.json();
-            console.log(data);
+            const responseData = await response.json();
+            if(response.status == 200) {
+                console.log("yay");
+                setData(responseData);
+                setCalculated(true);
+            } else {
+                console.log("darn");
+                setCalculated(false);
+            }
         } catch(err) {
             console.error(`Error getting gamestates: ${err}`);
         }
@@ -79,6 +89,7 @@ export default function Solver() {
             </div>
             <div id="conclusions">
                 <Button variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
+                {calculated ? <GamestateDisplay data={data} players={players} /> : <></>}
             </div>
         </div>
     )

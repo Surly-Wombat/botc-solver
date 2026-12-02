@@ -5,7 +5,7 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 
 export default function Death({ players, onChange }) {
-    const [deadPlayer, setDeadPlayer] = useState(0);
+    const [deadPlayer, setDeadPlayer] = useState("0");
 
     useEffect(() => {
         onChange({ player: "0", summary: `${players[0]} died` });
