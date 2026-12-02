@@ -10,7 +10,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**") // Apply to specific URL patterns (or "/**" for all)
-                .allowedOrigins("http://localhost:5173", "https://surly-wombat.github.io/botc-solver/")
+                .allowedOrigins("http://localhost:5173", "https://surly-wombat.github.io")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true)
