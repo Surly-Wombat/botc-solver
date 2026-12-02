@@ -6,11 +6,11 @@ import PlayerSelect from '../player-select';
 import RoleMultiSelect from '../role-multi-select';
 
 export default function MultipleClaim({ players, onChange }) {
-    const [player, setPlayer] = useState(1);
+    const [player, setPlayer] = useState("1");
     const [roles, setRoles] = useState([]);
 
     useEffect(() => {
-        onChange({ player: 1, roles: [], summary: "" });
+        onChange({ player: "1", roles: [], summary: "" });
     }, []);
 
     function handlePlayerChange(e) {

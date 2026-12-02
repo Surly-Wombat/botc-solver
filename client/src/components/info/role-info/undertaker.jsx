@@ -6,11 +6,11 @@ import PlayerSelect from '../../player-select';
 import RoleSelect from '../../role-select';
 
 export default function Undertaker({ players, onChange }) {
-    const [player, setPlayer] = useState(1);
+    const [player, setPlayer] = useState("1");
     const [role, setRole] = useState("washerwoman");
 
     useEffect(() => {
-        onChange({ info: { player: 1, role: "washerwoman" }, summary: `${players[1]} was the washerwoman` });
+        onChange({ info: { player: "1", role: "washerwoman" }, summary: `${players[1]} was the washerwoman` });
     }, []);
 
     function handlePlayerChange(e) {

@@ -5,12 +5,12 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../../player-select';
 
 export default function FortuneTeller({ players, onChange }) {
-    const [player1, setPlayer1] = useState(1);
-    const [player2, setPlayer2] = useState(2);
+    const [player1, setPlayer1] = useState("1");
+    const [player2, setPlayer2] = useState("2");
     const [demon, setDemon] = useState(false);
 
     useEffect(() => {
-        onChange({ info: { player1: 1, player2: 2, demon: false }, summary: `Got a no on ${players[1]} and ${players[2]} (Fortune Teller)` });
+        onChange({ info: { player1: "1", player2: "2", demon: false }, summary: `Got a no on ${players[1]} and ${players[2]} (Fortune Teller)` });
     }, []);
 
     function handlePlayer1Change(e) {

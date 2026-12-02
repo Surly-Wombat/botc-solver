@@ -3,10 +3,10 @@ import { useState, useEffect } from 'react';
 import Form from 'react-bootstrap/Form';
 
 export default function Chef({ onChange }) {
-    const [pairs, setPairs] = useState(0);
+    const [pairs, setPairs] = useState("0");
 
     useEffect(() => {
-        onChange({ info: { pairs: 0 }, summary: "There are 0 pairs of evil players" });
+        onChange({ info: { pairs: "0" }, summary: "There are 0 pairs of evil players" });
     }, []);
 
     function handlePairsChange(e) {

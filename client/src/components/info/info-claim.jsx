@@ -15,13 +15,13 @@ import Undertaker from './role-info/undertaker';
 import Ravenkeeper from './role-info/ravenkeeper';
 
 export default function InfoClaim({ players, onChange }) {
-    const [claimer, setClaimer] = useState(1);
+    const [claimer, setClaimer] = useState("1");
     const [role, setRole] = useState("washerwoman");
     const [info, setInfo] = useState({});
     const [summary, setSummary] = useState("");
 
     useEffect(() => {
-        onChange({ claimer: 1, role: "washerwoman", info: {}, summary: "" });
+        onChange({ claimer: "1", role: "washerwoman", info: {}, summary: "" });
     }, []);
 
     function handleClaimerChange(e) {
@@ -37,7 +37,7 @@ export default function InfoClaim({ players, onChange }) {
     function handleInfoChange(value) {
         setInfo(value.info);
         setSummary(value.summary)
-        onChange({ claimer, role, info: value, summary: `${players[claimer]} claims info: ${value.summary}` });
+        onChange({ claimer, role, info: value.info, summary: `${players[claimer]} claims info: ${value.summary}` });
     }
 
     function renderRoleInfo(role) {
