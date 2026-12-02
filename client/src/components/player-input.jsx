@@ -61,7 +61,7 @@ export default function PlayerInput() {
             }
             const response = await fetch(`http://74.249.180.39:80/new-game?gameId=${gameID}`, request);
             
-            if(response.status == 201) navigate('/solver', { state: {players: names, gameID: gameID}});
+            if(response.status == 201) navigate('solver', { state: {players: names, gameID: gameID}});
             else console.error(`Error creating new game: ${response.error}`);
         } catch(err) {
             console.error(`Error creating new game: ${err}`);
