@@ -22,6 +22,10 @@ public final class GameSolver implements AutoCloseable {
         ensureOpen();
         solver.add(Objects.requireNonNull(constraint, "constraint"));
     }
+    
+    public BoolExpr[] getConstraints() {
+        return solver.getAssertions();
+    }
 
     public Status check() {
         ensureOpen();

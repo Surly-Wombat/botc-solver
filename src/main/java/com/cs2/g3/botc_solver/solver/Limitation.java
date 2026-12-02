@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /** A generic boolean limitation tree. */
 public final class Limitation {
-    public enum Operator { AND, OR, EXPRESSION }
+    public enum Operator { AND, OR, XOR, EXPRESSION }
 
     private final Operator operator;
     private final List<Limitation> children;
@@ -33,6 +33,10 @@ public final class Limitation {
 
     public static Limitation any(List<Limitation> children) {
         return branch(Operator.OR, children);
+    }
+    
+    public static Limitation exactlyOne(Limitation... children) {
+        return branch(Operator.XOR, List.of(children));
     }
 
     public static Limitation expression(BoolExpr expression) {

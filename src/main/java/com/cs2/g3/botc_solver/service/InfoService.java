@@ -32,7 +32,7 @@ public class InfoService {
 			String err = validateInfo(playerCount, infoData);
 			if(err != null) return err;
 		} catch(Exception e) {
-			return "Unknown error in info";
+			return e.getMessage();
 		}
 		
 		Info info = new Info(gameId, infoData);
@@ -64,28 +64,28 @@ public class InfoService {
 			String err = containsFields(infoData.details, "player");
 			if(err != null) return err;
 			
-			int player = (int) infoData.details.get("player");
+			int player = Integer.parseInt((String) infoData.details.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 		} else if(infoData.type == InfoType.DEATH) {
 			String err = containsFields(infoData.details, "player");
 			if(err != null) return err;
 			
-			int player = (int) infoData.details.get("player");
+			int player = Integer.parseInt((String) infoData.details.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 		} else if(infoData.type == InfoType.VIRGIN_DEATH || infoData.type == InfoType.VIRGIN_SURVIVAL) {
 			String err = containsFields(infoData.details, "virgin", "nominator");
 			if(err != null) return err;
 			
-			int virgin = (int) infoData.details.get("virgin");
-			int nominator = (int) infoData.details.get("nominator");
+			int virgin = Integer.parseInt((String) infoData.details.get("virgin"));
+			int nominator = Integer.parseInt((String) infoData.details.get("nominator"));
 			if(virgin < 0 || nominator < 0 || virgin >= playerCount || nominator >= playerCount) return "Invalid player specified";
 			if(virgin == nominator) return "Virgin and nominator cannot be the same player";
 		} else if(infoData.type == InfoType.SLAYER) {
 			String err = containsFields(infoData.details, "slayer", "target", "died");
 			if(err != null) return err;
 			
-			int slayer = (int) infoData.details.get("slayer");
-			int target = (int) infoData.details.get("target");
+			int slayer = Integer.parseInt((String) infoData.details.get("slayer"));
+			int target = Integer.parseInt((String) infoData.details.get("target"));
 			if(slayer < 0 || target < 0 || slayer >= playerCount || target >= playerCount) return "Invalid player specified";
 			if(slayer == target) return "Slayer and target cannot be the same player";
 			
@@ -94,7 +94,7 @@ public class InfoService {
 			String err = containsFields(infoData.details, "player", "role");
 			if(err != null) return err;
 			
-			int player = (int) infoData.details.get("player");
+			int player = Integer.parseInt((String) infoData.details.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 			if(player == 0) return "Use Own Role instead of Role Claim for yourself";
 			
@@ -104,7 +104,7 @@ public class InfoService {
 			String err = containsFields(infoData.details, "player", "roles");
 			if(err != null) return err;
 			
-			int player = (int) infoData.details.get("player");
+			int player = Integer.parseInt((String) infoData.details.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 			if(player == 0) return "Use Own Role instead of Role Claim for yourself";
 			
@@ -116,7 +116,7 @@ public class InfoService {
 			String err = containsFields(infoData.details, "claimer", "role", "info");
 			if(err != null) return err;
 			
-			int claimer = (int) infoData.details.get("claimer");
+			int claimer = Integer.parseInt((String) infoData.details.get("claimer"));
 			if(claimer < 0 || claimer >= playerCount) return "Invalid player specified";
 			if(claimer == 0) return "Use Nighttime Role Info instead of Info Claim for yourself";
 			
@@ -129,7 +129,7 @@ public class InfoService {
 			String err = containsFields(infoData.details, "player", "trust");
 			if(err != null) return err;
 			
-			int player = (int) infoData.details.get("player");
+			int player = Integer.parseInt((String) infoData.details.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 			if(player == 0) return "You can't do a social read on yourself";
 			
@@ -151,8 +151,8 @@ public class InfoService {
 			String err = containsFields(info, "player1", "player2", "role");
 			if(err != null) return err;
 			
-			int player1 = (int) info.get("player1");
-			int player2 = (int) info.get("player2");
+			int player1 = Integer.parseInt((String) info.get("player1"));
+			int player2 = Integer.parseInt((String) info.get("player2"));
 			if(player1 < 0 || player2 < 0 || player1 >= playerCount || player2 >= playerCount) return "Invalid player specified";
 			if(player1 == informant || player2 == informant) return "Washerwoman cannot be shown themself";
 			if(player1 == player2) return "Player 1 and Player 2 cannot be the same player";
@@ -166,8 +166,8 @@ public class InfoService {
 			
 			if((boolean) info.get("none")) return null;
 			
-			int player1 = (int) info.get("player1");
-			int player2 = (int) info.get("player2");
+			int player1 = Integer.parseInt((String) info.get("player1"));
+			int player2 = Integer.parseInt((String) info.get("player2"));
 			if(player1 < 0 || player2 < 0 || player1 >= playerCount || player2 >= playerCount) return "Invalid player specified";
 			if(player1 == informant || player2 == informant) return "Librarian cannot be shown themself";
 			if(player1 == player2) return "Player 1 and Player 2 cannot be the same player";
@@ -179,8 +179,8 @@ public class InfoService {
 			String err = containsFields(info, "player1", "player2", "role");
 			if(err != null) return err;
 			
-			int player1 = (int) info.get("player1");
-			int player2 = (int) info.get("player2");
+			int player1 = Integer.parseInt((String) info.get("player1"));
+			int player2 = Integer.parseInt((String) info.get("player2"));
 			if(player1 < 0 || player2 < 0 || player1 >= playerCount || player2 >= playerCount) return "Invalid player specified";
 			if(player1 == informant || player2 == informant) return "Investigator cannot be shown themself";
 			if(player1 == player2) return "Player 1 and Player 2 cannot be the same player";
@@ -192,20 +192,20 @@ public class InfoService {
 			String err = containsFields(info, "pairs");
 			if(err != null) return err;
 			
-			int pairs = (int) info.get("pairs");
+			int pairs = Integer.parseInt((String) info.get("pairs"));
 			if(pairs < 0 || pairs > 3) return "There must be between 0 and 3 pairs";
 		} else if(role == Role.EMPATH) {
 			String err = containsFields(info, "neighbors");
 			if(err != null) return err;
 			
-			int neighbors = (int) info.get("neighbors");
+			int neighbors = Integer.parseInt((String) info.get("neighbors"));
 			if(neighbors < 0 || neighbors > 2) return "There must be between 0 and 2 Evil neighbors";
 		} else if(role == Role.FORTUNE_TELLER) {
 			String err = containsFields(info, "player1", "player2", "demon");
 			if(err != null) return err;
 			
-			int player1 = (int) info.get("player1");
-			int player2 = (int) info.get("player2");
+			int player1 = Integer.parseInt((String) info.get("player1"));
+			int player2 = Integer.parseInt((String) info.get("player2"));
 			if(player1 < 0 || player2 < 0 || player1 >= playerCount || player2 >= playerCount) return "Invalid player specified";
 			if(player1 == informant || player2 == informant) return "Fortune Teller cannot choose themself";
 			if(player1 == player2) return "Player 1 and Player 2 cannot be the same player";
@@ -215,7 +215,7 @@ public class InfoService {
 			String err = containsFields(info, "player", "role");
 			if(err != null) return err;
 			
-			int player = (int) info.get("player");
+			int player = Integer.parseInt((String) info.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 			if(player == informant) return "Undertaker cannot be shown themself";
 			
@@ -225,7 +225,7 @@ public class InfoService {
 			String err = containsFields(info, "player", "role");
 			if(err != null) return err;
 			
-			int player = (int) info.get("player");
+			int player = Integer.parseInt((String) info.get("player"));
 			if(player < 0 || player >= playerCount) return "Invalid player specified";
 			if(player == informant) return "Ravenkeeper cannot be shown themself";
 			

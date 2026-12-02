@@ -40,6 +40,23 @@ export default function Solver() {
         }
     }
 
+    async function getGamestates() {
+        try {
+            const request = {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }
+            const response = await fetch('http://localhost:8080/gamestates', request);
+            
+            console.log(response);
+        } catch(err) {
+            console.error(`Error deleting data: ${err}`);
+        }
+    }
+
     return (
         <div id="solver">
             <div id="previous-info">
@@ -58,7 +75,9 @@ export default function Solver() {
                     <Modal.Body><NewInfo players={players} onSubmit={handleNewInfo} /></Modal.Body>
                 </Modal>
             </div>
-            <div id="conclusions"></div>
+            <div id="conclusions">
+                <Button variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
+            </div>
         </div>
     )
 }

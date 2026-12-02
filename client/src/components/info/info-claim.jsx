@@ -37,7 +37,7 @@ export default function InfoClaim({ players, onChange }) {
     function handleInfoChange(value) {
         setInfo(value.info);
         setSummary(value.summary)
-        onChange({ claimer, role, info: value, summary: `${players[claimer]} claims info: ${value.summary}` });
+        onChange({ claimer, role, info: value.info, summary: `${players[claimer]} claims info: ${value.summary}` });
     }
 
     function renderRoleInfo(role) {
