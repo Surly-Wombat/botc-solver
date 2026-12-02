@@ -62,7 +62,7 @@ export default function NewInfo({ gameID, players, onSubmit }) {
                 },
                 body: JSON.stringify({id, day, type, details})
             }
-            const response = await fetch(`http://74.249.180.39:80/info?gameId=${gameID}`, request);
+            const response = await fetch(`https://74.249.180.39/info?gameId=${gameID}`, request);
             
             if(response.status == 201) onSubmit({ id, day, summary: details.summary });
             else console.error(`Error creating new game: ${response.error}`);

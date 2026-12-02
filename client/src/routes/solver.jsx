@@ -54,7 +54,7 @@ export default function Solver() {
                     "Content-Type": "application/json"
                 }
             }
-            const response = await fetch(`http://74.249.180.39:80/gamestates?gameId=${gameID}`, request);
+            const response = await fetch(`https://74.249.180.39/gamestates?gameId=${gameID}`, request);
             console.log(response);
             const responseData = await response.json();
             if(response.status == 200) {
