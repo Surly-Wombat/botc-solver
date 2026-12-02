@@ -73,20 +73,48 @@ public final class GameHandler implements AutoCloseable {
         for (Role role : Role.values()) {
             roleIdsByType.computeIfAbsent(role.getType(), ignored -> new ArrayList<>()).add(role.getID());
         }
+
+        BoolExpr baronExists = toExpression(roleExists(Role.BARON));
+
         for (RoleType roleType : RoleType.values()) {
             Integer expected = gameState.getRoleTypeCounts().get(roleType);
             if (expected == null) {
                 throw new IllegalStateException("Game setup is missing a count for " + roleType);
             }
+
+            // Baron modifies the setup: -2 Townsfolk, +2 Outsiders.
+            int baronAdjustment = roleType == RoleType.TOWNSFOLK ? -2
+                    : roleType == RoleType.OUTSIDER ? 2 : 0;
+
             List<BoolExpr> roles = new ArrayList<>();
             for (int player = 0; player < playerCount; player++) {
                 for (String roleId : roleIdsByType.getOrDefault(roleType, List.of())) {
                     roles.add(assignment(player, roleId));
                 }
             }
+
             BoolExpr[] variables = roles.toArray(BoolExpr[]::new);
-            setup.add(Limitation.expression(roles.isEmpty() ? context.mkBool(expected == 0)
-                    : context.mkAnd(context.mkAtLeast(variables, expected), context.mkAtMost(variables, expected))));
+
+            BoolExpr normalCount = roles.isEmpty()
+                    ? context.mkBool(expected == 0)
+                    : context.mkAnd(
+                            context.mkAtLeast(variables, expected),
+                            context.mkAtMost(variables, expected));
+
+            int adjustedExpected = expected + baronAdjustment;
+
+            BoolExpr adjustedCount = roles.isEmpty()
+                    ? context.mkBool(adjustedExpected == 0)
+                    : context.mkAnd(
+                            context.mkAtLeast(variables, adjustedExpected),
+                            context.mkAtMost(variables, adjustedExpected));
+
+            setup.add(Limitation.expression(
+                    context.mkAnd(
+                            context.mkImplies(baronExists, adjustedCount),
+                            context.mkImplies(context.mkNot(baronExists), normalCount)
+                    )
+            ));
         }
         
      // Red Herring constraints
