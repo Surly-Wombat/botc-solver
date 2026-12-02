@@ -1,3 +1,4 @@
+
 package com.cs2.g3.botc_solver.service;
 
 import java.util.ArrayList;
@@ -6,10 +7,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import com.cs2.g3.botc_solver.dto.PlayerRolesDTO;
+import com.cs2.g3.botc_solver.dto.RoleAssignmentDTO;
 import com.cs2.g3.botc_solver.entity.Game;
 import com.cs2.g3.botc_solver.entity.Info;
 import com.cs2.g3.botc_solver.repository.GameRepository;
@@ -21,103 +22,109 @@ import com.cs2.g3.botc_solver.solver.constraint_translation.InfoTranslator;
 
 @Service
 public class GamestateService {
-	private final GameRepository gameRepository;
-	private final InfoRepository infoRepository;
-	private static final Logger log = LoggerFactory.getLogger(GamestateService.class);
-	
-	private record RoleAssignmentStat(
-		    int player,
-		    String role,
-		    int count,
-		    int total,
-		    double percentage
-		) {}
-	
-	public GamestateService(GameRepository gameRepository, InfoRepository infoRepository) {
-		this.gameRepository = gameRepository;
-		this.infoRepository = infoRepository;
-	}
-	
-	public void calculateGamestates(String gameId) {
-		int playerCount = gameRepository.findById(gameId).map(Game::getPlayerCount).orElse(-1);
-		if(playerCount == -1) return;
-		
-		GameState currentState = new GameState(playerCount);
-		GameHandler handler = new GameHandler(currentState);
-		handler.addSetupConstraints();
-		
-		List<Info> info = infoRepository.findAllByGameId(gameId);
-		for(Info i : info) {
-			Limitation limitation = InfoTranslator.translateInfo(i, handler);
-			if(limitation != null) handler.addLimitation(limitation);
-		}
-		
-		long start = System.currentTimeMillis();
+    private final GameRepository gameRepository;
+    private final InfoRepository infoRepository;
 
-		List<Map<Integer, List<String>>> assignments = handler.getAllValidAssignments();
+    public GamestateService(GameRepository gameRepository, InfoRepository infoRepository) {
+        this.gameRepository = gameRepository;
+        this.infoRepository = infoRepository;
+    }
 
-		List<RoleAssignmentStat> summary = summarizeAssignments(assignments);
-		// TODO: actually send something back to the client
-			summary.forEach(stat -> log.info(
-					String.format(
-					        "Player %d was the %s %.1f%% of the time (%d/%d)",
-					        stat.player(),
-					        stat.role(),
-					        stat.percentage(),
-					        stat.count(),
-					        stat.total()
-					    )
-			));
-		
-		log.info("Generated all states in {}ms", System.currentTimeMillis() - start);
-		
-		handler.close();
-	}
-	
-	public static List<RoleAssignmentStat> summarizeAssignments(
-	        List<Map<Integer, List<String>>> assignments) {
+    public List<PlayerRolesDTO> calculateGamestates(String gameId) {
+        int playerCount = gameRepository.findById(gameId)
+            .map(Game::getPlayerCount)
+            .orElse(-1);
 
-	    Map<Integer, Map<String, Integer>> roleCounts = new HashMap<>();
+        if (playerCount == -1) {
+            throw new IllegalArgumentException("Game not found");
+        }
 
-	    for (Map<Integer, List<String>> assignment : assignments) {
-	        for (Map.Entry<Integer, List<String>> entry : assignment.entrySet()) {
-	            int player = entry.getKey();
+        GameState currentState = new GameState(playerCount);
+        GameHandler handler = new GameHandler(currentState);
 
-	            for (String role : entry.getValue()) {
-	                roleCounts
-	                    .computeIfAbsent(player, ignored -> new HashMap<>())
-	                    .merge(role, 1, Integer::sum);
-	            }
-	        }
-	    }
+        try {
+            handler.addSetupConstraints();
 
-	    int total = assignments.size();
+            List<Info> info = infoRepository.findAllByGameId(gameId);
 
-	    if (total == 0) {
-	        return List.of();
-	    }
+            for (Info i : info) {
+                Limitation limitation = InfoTranslator.translateInfo(i, handler);
+                if (limitation != null) {
+                    handler.addLimitation(limitation);
+                }
+            }
 
-	    List<RoleAssignmentStat> results = new ArrayList<>();
+            List<Map<Integer, List<String>>> assignments =
+                handler.getAllValidAssignments();
 
-	    roleCounts.forEach((player, roles) -> {
-	        roles.forEach((role, count) -> {
-	            double percentage = count * 100.0 / total;
+            int solutionCount = assignments.size();
 
-	            results.add(new RoleAssignmentStat(
-	                player,
-	                role,
-	                count,
-	                total,
-	                percentage
-	            ));
-	        });
-	    });
+            if (solutionCount == 0) {
+                throw new IllegalStateException("No Valid Solutions");
+            }
 
-	    results.sort(
-	        Comparator.comparingDouble(RoleAssignmentStat::percentage)
-	            .reversed()
-	    );
+            if (solutionCount >= 25000) {
+                throw new IllegalStateException("Not Enough Info");
+            }
 
-	    return results;
-	}
+            return summarizeAssignments(assignments);
+
+        } finally {
+            handler.close();
+        }
+    }
+
+    public static List<PlayerRolesDTO> summarizeAssignments(
+    	    List<Map<Integer, List<String>>> assignments
+    	) {
+    	    Map<Integer, Map<String, Integer>> roleCounts = new HashMap<>();
+
+    	    for (Map<Integer, List<String>> assignment : assignments) {
+    	        for (Map.Entry<Integer, List<String>> entry : assignment.entrySet()) {
+    	            int player = entry.getKey();
+
+    	            for (String role : entry.getValue()) {
+    	                roleCounts
+    	                    .computeIfAbsent(player, ignored -> new HashMap<>())
+    	                    .merge(role, 1, Integer::sum);
+    	            }
+    	        }
+    	    }
+
+    	    int total = assignments.size();
+
+    	    if (total == 0) {
+    	        return List.of();
+    	    }
+
+    	    List<PlayerRolesDTO> results = new ArrayList<>();
+
+    	    roleCounts.forEach((player, roles) -> {
+    	        List<RoleAssignmentDTO> playerRoles = new ArrayList<>();
+
+    	        roles.forEach((role, count) -> {
+    	            double percentage = count * 100.0 / total;
+
+    	            playerRoles.add(new RoleAssignmentDTO(
+    	                role,
+    	                count,
+    	                total,
+    	                percentage
+    	            ));
+    	        });
+
+    	        // Sort this player's roles from most to least likely
+    	        playerRoles.sort(
+    	            Comparator.comparingDouble(RoleAssignmentDTO::percentage)
+    	                .reversed()
+    	        );
+
+    	        results.add(new PlayerRolesDTO(player, playerRoles));
+    	    });
+
+    	    // Keep players in numerical order
+    	    results.sort(Comparator.comparingInt(p -> p.player));
+
+    	    return results;
+    	}
 }

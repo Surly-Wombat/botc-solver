@@ -52,8 +52,10 @@ export default function Solver() {
             const response = await fetch('http://localhost:8080/gamestates', request);
             
             console.log(response);
+            const data = await response.json();
+            console.log(data);
         } catch(err) {
-            console.error(`Error deleting data: ${err}`);
+            console.error(`Error getting gamestates: ${err}`);
         }
     }
 
