@@ -15,7 +15,7 @@ import InfoClaim from './info/info-claim';
 import SocialRead from './info/social-read';
 import VirginSurvival from './info/virgin-survival';
 
-export default function NewInfo({ players, onSubmit }) {
+export default function NewInfo({ gameID, players, onSubmit }) {
     const [day, setDay] = useState(1);
     const [type, setType] = useState("");
     const [details, setDetails] = useState({});
@@ -62,7 +62,7 @@ export default function NewInfo({ players, onSubmit }) {
                 },
                 body: JSON.stringify({id, day, type, details})
             }
-            const response = await fetch('http://localhost:8080/info', request);
+            const response = await fetch(`http://74.249.180.39:80/info?gameId=${gameID}`, request);
             
             if(response.status == 201) onSubmit({ id, day, summary: details.summary });
             else console.error(`Error creating new game: ${response.error}`);

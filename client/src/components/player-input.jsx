@@ -49,7 +49,6 @@ export default function PlayerInput() {
         e.preventDefault();
         const names = playerNames.slice(0, playerCount);
         const gameID = Math.random().toString(36).substring(2, 13);
-        document.cookie = `gameId=${gameID}; path=/`;
         
         try {
             const request = {
@@ -60,9 +59,9 @@ export default function PlayerInput() {
                 },
                 body: JSON.stringify({ playerCount })
             }
-            const response = await fetch('http://localhost:8080/new-game', request);
+            const response = await fetch(`http://74.249.180.39:80/new-game?gameId=${gameID}`, request);
             
-            if(response.status == 201) navigate('/solver', { state: {players: names}});
+            if(response.status == 201) navigate('/solver', { state: {players: names, gameID: gameID}});
             else console.error(`Error creating new game: ${response.error}`);
         } catch(err) {
             console.error(`Error creating new game: ${err}`);

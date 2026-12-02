@@ -12,6 +12,7 @@ export default function Solver() {
     const location = useLocation();
 
     const players = location.state.players;
+    const gameID = location.state.gameID;
 
     const [info, setInfo] = useState([]);
     const [show, setShow] = useState(false);
@@ -53,7 +54,7 @@ export default function Solver() {
                     "Content-Type": "application/json"
                 }
             }
-            const response = await fetch('http://localhost:8080/gamestates', request);
+            const response = await fetch(`http://74.249.180.39:80/gamestates?gameId=${gameID}`, request);
             console.log(response);
             const responseData = await response.json();
             if(response.status == 200) {
@@ -84,7 +85,7 @@ export default function Solver() {
 
                 <Modal show={show} onHide={() => setShow(false)} centered scrollable animation={false} size="lg" backdrop="static">
                     <Modal.Header closeButton></Modal.Header>
-                    <Modal.Body><NewInfo players={players} onSubmit={handleNewInfo} /></Modal.Body>
+                    <Modal.Body><NewInfo gameID={gameID} players={players} onSubmit={handleNewInfo} /></Modal.Body>
                 </Modal>
             </div>
             <div id="conclusions">

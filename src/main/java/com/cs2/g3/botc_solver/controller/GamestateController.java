@@ -5,9 +5,9 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.cs2.g3.botc_solver.dto.PlayerRolesDTO;
@@ -24,9 +24,9 @@ public class GamestateController {
     }
 
     @GetMapping
-    public ResponseEntity<?> getGamestate(@CookieValue(name = "gameId") String id) {
+    public ResponseEntity<?> getGamestate(@RequestParam String gameId) {
         try {
-            List<PlayerRolesDTO> results = gamestateService.calculateGamestates(id);
+            List<PlayerRolesDTO> results = gamestateService.calculateGamestates(gameId);
             return ResponseEntity.ok(results);
         } catch (IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

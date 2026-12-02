@@ -19,7 +19,7 @@ export default function InfoDisplay({ id, day, summary, onDelete }) {
                 },
                 body: JSON.stringify({ id })
             }
-            const response = await fetch('http://localhost:8080/info', request);
+            const response = await fetch('http://74.249.180.39:80/info', request);
             
             if(response.status == 204) {
                 onDelete(id);
