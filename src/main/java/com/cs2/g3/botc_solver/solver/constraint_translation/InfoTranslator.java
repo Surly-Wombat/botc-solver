@@ -163,8 +163,31 @@ public class InfoTranslator {
 			PlayerRoleConstraint p2 = new PlayerRoleConstraint(player2, seenRole, Role.RECLUSE);
 			return Limitation.any(p1.getLimitation(handler), p2.getLimitation(handler));
 		} else if(role == Role.CHEF) {
-			// TODO
-			return null;
+		    int neighbors = Integer.parseInt((String) info.get("pairs"));
+
+		    int playerCount = handler.getGameState().getNumPlayers();
+
+		    List<Limitation> adjacentPairs = new java.util.ArrayList<>();
+
+		    for(int i = 0; i < playerCount; i++) {
+		        int player1 = i;
+		        int player2 = (i + 1) % playerCount;
+
+		        PlayerRoleConstraint p1Evil = new PlayerRoleConstraint(player1, EVIL);
+		        PlayerRoleConstraint p1Recluse = new PlayerRoleConstraint(player1, Role.RECLUSE);
+		        Limitation p1 = Limitation.any(p1Evil.getLimitation(handler), p1Recluse.getLimitation(handler));
+		        
+		        PlayerRoleConstraint p2Evil = new PlayerRoleConstraint(player2, EVIL);
+		        PlayerRoleConstraint p2Recluse = new PlayerRoleConstraint(player2, Role.RECLUSE);
+		        Limitation p2 = Limitation.any(p2Evil.getLimitation(handler), p2Recluse.getLimitation(handler));
+
+		        adjacentPairs.add(Limitation.all(p1, p2));
+		    }
+
+		    Limitation noSpy = Limitation.exactly(neighbors, adjacentPairs);
+		    Limitation spyExists = (new RoleExistsConstraint(Role.SPY)).getLimitation(handler);
+		    Limitation withSpy = Limitation.exactly(neighbors + 1, adjacentPairs);
+		    return Limitation.any(noSpy, Limitation.all(spyExists, withSpy));
 		} else if(role == Role.EMPATH) {
 			int player1 = Integer.parseInt((String) info.get("player1"));
 			int player2 = Integer.parseInt((String) info.get("player2"));

@@ -41,6 +41,10 @@ public final class GameHandler implements AutoCloseable {
         this.context = new Context();
         this.gameSolver = new GameSolver(context);
     }
+    
+    public GameState getGameState() {
+    	return this.gameState;
+    }
 
     /** Convert the setup facts in the game state into a shared limitation tree. */
     public void addSetupConstraints() {
@@ -229,19 +233,43 @@ public final class GameHandler implements AutoCloseable {
                 "player_" + playerIndex + "_role_" + roleId));
     }
 
-    private BoolExpr toExpression(Limitation limitation) {
-        return switch (limitation.operator()) {
-            case AND -> context.mkAnd(toExpressions(limitation));
-            case OR -> context.mkOr(toExpressions(limitation));
-            case XOR -> context.mkAnd(
-                context.mkAtMost(toExpressions(limitation), 1),
-                context.mkAtLeast(toExpressions(limitation), 1)
-            );
-            case EXPRESSION -> limitation.expression();
-        };
-    }
 
-    private BoolExpr[] toExpressions(Limitation limitation) {
-        return limitation.children().stream().map(this::toExpression).toArray(BoolExpr[]::new);
-    }
+	private BoolExpr toExpression(Limitation limitation) {
+	    return switch (limitation.operator()) {
+	        case AND -> context.mkAnd(toExpressions(limitation));
+	
+	        case OR -> context.mkOr(toExpressions(limitation));
+	
+	        case XOR -> context.mkAnd(
+	            context.mkAtMost(toExpressions(limitation), 1),
+	            context.mkAtLeast(toExpressions(limitation), 1)
+	        );
+	
+	        case EXACTLY -> exactlyExpression(limitation);
+	
+	        case EXPRESSION -> limitation.expression();
+	    };
+	}
+	
+	/**
+	 * Returns a constraint requiring exactly the specified number
+	 * of child limitations to evaluate to true.
+	 */
+	private BoolExpr exactlyExpression(Limitation limitation) {
+	    BoolExpr[] expressions = toExpressions(limitation);
+	    int count = limitation.count();
+	
+	    return context.mkAnd(
+	        context.mkAtLeast(expressions, count),
+	        context.mkAtMost(expressions, count)
+	    );
+	}
+	
+	private BoolExpr[] toExpressions(Limitation limitation) {
+	    return limitation.children()
+	        .stream()
+	        .map(this::toExpression)
+	        .toArray(BoolExpr[]::new);
+	}
+
 }
