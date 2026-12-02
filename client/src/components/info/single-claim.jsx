@@ -10,7 +10,7 @@ export default function SingleClaim({ players, onChange }) {
     const [role, setRole] = useState("washerwoman");
 
     useEffect(() => {
-        onChange({ player: 1, role: "washerwoman", summary: `${players[1]} claims washerwoman` });
+        onChange({ player: "1", role: "washerwoman", summary: `${players[1]} claims washerwoman` });
     }, []);
 
     function handlePlayerChange(e) {

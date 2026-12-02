@@ -10,7 +10,7 @@ export default function Slayer({ players, onChange }) {
     const [died, setDied] = useState(false);
 
     useEffect(() => {
-        onChange({ slayer: 0, target: 1, died: false, summary: `Slayer shot used by You on ${players[1]}, who does not die` });
+        onChange({ slayer: "0", target: "1", died: false, summary: `Slayer shot used by You on ${players[1]}, who does not die` });
     }, []);
 
     function handleSlayerChange(e) {

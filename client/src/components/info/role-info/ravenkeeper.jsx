@@ -10,7 +10,7 @@ export default function Ravenkeeper({ players, onChange }) {
     const [role, setRole] = useState("washerwoman");
 
     useEffect(() => {
-        onChange({ info: { player: 1, role: "washerwoman" }, summary: `${players[1]} is the washerwoman` });
+        onChange({ info: { player: "1", role: "washerwoman" }, summary: `${players[1]} is the washerwoman` });
     }, []);
 
     function handlePlayerChange(e) {

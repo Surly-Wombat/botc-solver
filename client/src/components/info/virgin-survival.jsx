@@ -9,7 +9,7 @@ export default function VirginSurvival({ players, onChange }) {
     const [nominator, setNominator] = useState(1);
 
     useEffect(() => {
-        onChange({ virgin: 0, nominator: 1, summary: `A claimed Virgin (You) is nominated by ${players[1]}, who does not die` });
+        onChange({ virgin: "0", nominator: "1", summary: `A claimed Virgin (You) is nominated by ${players[1]}, who does not die` });
     }, []);
 
     function handleVirginChange(e) {

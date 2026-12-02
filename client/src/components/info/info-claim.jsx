@@ -21,7 +21,7 @@ export default function InfoClaim({ players, onChange }) {
     const [summary, setSummary] = useState("");
 
     useEffect(() => {
-        onChange({ claimer: 1, role: "washerwoman", info: {}, summary: "" });
+        onChange({ claimer: "1", role: "washerwoman", info: {}, summary: "" });
     }, []);
 
     function handleClaimerChange(e) {

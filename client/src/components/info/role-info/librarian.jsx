@@ -12,7 +12,7 @@ export default function Washerwoman({ players, onChange }) {
     const [none, setNone] = useState(false);
 
     useEffect(() => {
-        onChange({ info: { player1: 1, player2: 2, role: "butler", none: false }, summary: getSummary(1, 2, "butler", false) });
+        onChange({ info: { player1: "1", player2: "2", role: "butler", none: false }, summary: getSummary(1, 2, "butler", false) });
     }, []);
 
     function handlePlayer1Change(e) {

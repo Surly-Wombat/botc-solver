@@ -5,11 +5,11 @@ import Form from 'react-bootstrap/Form';
 import PlayerSelect from '../player-select';
 
 export default function SocialRead({ players, onChange }) {
-    const [player, setPlayer] = useState(0);
+    const [player, setPlayer] = useState(1);
     const [trust, setTrust] = useState(false);
 
     useEffect(() => {
-        onChange({player: 1, trust: false, summary: `You do not trust ${players[1]}`});
+        onChange({player: "1", trust: false, summary: `You do not trust ${players[1]}`});
     }, []);
 
     function handlePlayerChange(e) {

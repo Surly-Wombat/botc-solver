@@ -11,7 +11,7 @@ export default function Investigator({ players, onChange }) {
     const [role, setRole] = useState("poisoner");
 
     useEffect(() => {
-        onChange({ info: { player1: 1, player2: 2, role: "poisoner" }, summary: `${players[1]} or ${players[2]} is the poisoner` });
+        onChange({ info: { player1: "1", player2: "2", role: "poisoner" }, summary: `${players[1]} or ${players[2]} is the poisoner` });
     }, []);
 
     function handlePlayer1Change(e) {

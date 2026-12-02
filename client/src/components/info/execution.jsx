@@ -8,7 +8,7 @@ export default function Execution({ players, onChange }) {
     const [execution, setExecution] = useState(0);
 
     useEffect(() => {
-        onChange({ player: 0, summary: `Town executed ${players[0]}` });
+        onChange({ player: "0", summary: `Town executed ${players[0]}` });
     }, []);
 
     function handlePlayerChange(e) {

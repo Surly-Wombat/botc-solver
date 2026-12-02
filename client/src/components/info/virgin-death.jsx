@@ -9,7 +9,7 @@ export default function VirginDeath({ players, onChange }) {
     const [nominator, setNominator] = useState(1);
 
     useEffect(() => {
-        onChange({ virgin: 0, nominator: 1, summary: `The Virgin (You) is nominated by ${players[1]}, who dies` });
+        onChange({ virgin: "0", nominator: "1", summary: `The Virgin (You) is nominated by ${players[1]}, who dies` });
     }, []);
 
     function handleVirginChange(e) {

@@ -11,7 +11,7 @@ export default function Washerwoman({ players, onChange }) {
     const [role, setRole] = useState("librarian");
 
     useEffect(() => {
-        onChange({ info: { player1: 1, player2: 2, role: "librarian" }, summary: `${players[1]} or ${players[2]} is the librarian` });
+        onChange({ info: { player1: "1", player2: "2", role: "librarian" }, summary: `${players[1]} or ${players[2]} is the librarian` });
     }, []);
 
     function handlePlayer1Change(e) {

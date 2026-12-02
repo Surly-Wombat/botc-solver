@@ -10,7 +10,7 @@ export default function FortuneTeller({ players, onChange }) {
     const [demon, setDemon] = useState(false);
 
     useEffect(() => {
-        onChange({ info: { player1: 1, player2: 2, demon: false }, summary: `Got a no on ${players[1]} and ${players[2]} (Fortune Teller)` });
+        onChange({ info: { player1: "1", player2: "2", demon: false }, summary: `Got a no on ${players[1]} and ${players[2]} (Fortune Teller)` });
     }, []);
 
     function handlePlayer1Change(e) {
