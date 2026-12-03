@@ -69,7 +69,8 @@ export default function Solver() {
                 setData(responseData);
                 setCalculated(true);
             } else {
-                setError(typeof response === 'string' ? response : response.message || 'An error occurred while calculating gamestates.');
+                const error = response.text();
+                setError(error || 'An error occurred while calculating gamestates.');
             }
         } catch(err) {
             console.error(`Error getting gamestates: ${err}`);
@@ -99,7 +100,7 @@ export default function Solver() {
             </div>
             <hr />
             <div id="conclusions">
-                <Button className="mb-2" variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
+                <Button className="mb-2" variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button><br />
                 {showSpinner ? <Spinner animation="border" role="status" /> : <></>}
                 {calculated ? <GamestateDisplay data={data} players={players} /> : <div>{error}</div>}
             </div>
