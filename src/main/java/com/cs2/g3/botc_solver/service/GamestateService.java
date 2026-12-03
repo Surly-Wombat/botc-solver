@@ -84,9 +84,7 @@ public class GamestateService {
     	            int player = entry.getKey();
 
     	            for (String role : entry.getValue()) {
-    	                roleCounts
-    	                    .computeIfAbsent(player, ignored -> new HashMap<>())
-    	                    .merge(role, 1, Integer::sum);
+    	                roleCounts.computeIfAbsent(player, ignored -> new HashMap<>()).merge(role, 1, Integer::sum);
     	            }
     	        }
     	    }
@@ -114,10 +112,7 @@ public class GamestateService {
     	        });
 
     	        // Sort this player's roles from most to least likely
-    	        playerRoles.sort(
-    	            Comparator.comparingDouble(RoleAssignmentDTO::percentage)
-    	                .reversed()
-    	        );
+    	        playerRoles.sort(Comparator.comparingDouble(RoleAssignmentDTO::percentage).reversed());
 
     	        results.add(new PlayerRolesDTO(player, playerRoles));
     	    });

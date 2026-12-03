@@ -26,7 +26,6 @@ public class GameState {
 	};
 
 
-    // Expected number of players.
     private final int numPlayers;
 
     public GameState(int numPlayers) {

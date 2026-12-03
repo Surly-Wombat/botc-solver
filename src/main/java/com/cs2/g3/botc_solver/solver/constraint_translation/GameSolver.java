@@ -32,7 +32,6 @@ public final class GameSolver implements AutoCloseable {
         return solver.check();
     }
 
-    /** The model is available after a satisfiable check. */
     public Model getModel() {
         ensureOpen();
         return solver.getModel();

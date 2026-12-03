@@ -116,7 +116,6 @@ public final class GameHandler implements AutoCloseable {
             ));
         }
         
-     // Red Herring constraints
         BoolExpr[] redHerringVariables = new BoolExpr[playerCount];
 
         for (int player = 0; player < playerCount; player++) {
@@ -124,7 +123,6 @@ public final class GameHandler implements AutoCloseable {
             redHerringVariables[player] = redHerring;
         }
 
-        // Exactly one Red Herring iff the Fortune Teller exists.
         BoolExpr fortuneTellerExists = toExpression(roleExists(Role.FORTUNE_TELLER));
 
         setup.add(Limitation.expression(
@@ -145,7 +143,6 @@ public final class GameHandler implements AutoCloseable {
         addLimitation(Limitation.all(setup));
     }
 
-    /** Submit a limitation built from a claim or other game information. */
     public void addLimitation(Limitation limitation) {
         Objects.requireNonNull(limitation, "limitation");
         gameSolver.addConstraint(toExpression(limitation));
