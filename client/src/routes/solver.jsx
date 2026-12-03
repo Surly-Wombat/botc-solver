@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import Table from 'react-bootstrap/Table';
+import Spinner from 'react-bootstrap/Spinner';
 
 import InfoDisplay from '../components/info-display';
 import NewInfo from '../components/new-info';
@@ -21,6 +22,7 @@ export default function Solver() {
     const [data, setData] = useState({});
     const [calculated, setCalculated] = useState(false);
     const [error, setError] = useState('');
+    const [showSpinner, setShowSpinner] = useState(false);
 
     function renderInfo(info) {
         const res = [];
@@ -50,6 +52,7 @@ export default function Solver() {
     async function getGamestates() {
         setCalculated(false);
         setError('');
+        setShowSpinner(true);
 
         try {
             const request = {
@@ -61,16 +64,18 @@ export default function Solver() {
             }
             const response = await fetch(`https://74.249.180.39/gamestates?gameId=${gameID}`, request);
             console.log(response);
-            const responseData = await response.json();
             if(response.status == 200) {
+                const responseData = await response.json();
                 setData(responseData);
                 setCalculated(true);
             } else {
-                setError(typeof responseData === 'string' ? responseData : responseData.message || 'An error occurred while calculating gamestates.');
+                setError(typeof response === 'string' ? response : response.message || 'An error occurred while calculating gamestates.');
             }
         } catch(err) {
             console.error(`Error getting gamestates: ${err}`);
             setError('Unable to communicate with the server. Please try again.');
+        } finally {
+            setShowSpinner(false);
         }
     }
 
@@ -95,6 +100,7 @@ export default function Solver() {
             <hr />
             <div id="conclusions">
                 <Button className="mb-2" variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
+                {showSpinner ? <Spinner animation="border" role="status" /> : <></>}
                 {calculated ? <GamestateDisplay data={data} players={players} /> : <div>{error}</div>}
             </div>
         </div>
