@@ -285,7 +285,7 @@ public final class GameHandler implements AutoCloseable {
                 log.info("Calculated {} solutions", results.size());
             }
             
-            if(results.size() >= 25000) break;
+            if(results.size() >= 20000) break;
         }
 
         return results;

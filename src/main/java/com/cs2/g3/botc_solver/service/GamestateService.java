@@ -63,7 +63,7 @@ public class GamestateService {
                 throw new IllegalStateException("No Valid Solutions");
             }
 
-            if (solutionCount >= 25000) {
+            if (solutionCount >= 20000) {
                 throw new IllegalStateException("Not Enough Info");
             }
 
