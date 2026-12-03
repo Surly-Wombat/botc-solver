@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 
 import Form from 'react-bootstrap/Form';
 
+import PlayerSelect from '../../player-select';
+
 export default function Empath({ players, onChange }) {
     const [player1, setPlayer1] = useState("1");
     const [player2, setPlayer2] = useState("2");
