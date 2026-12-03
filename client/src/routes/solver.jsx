@@ -85,7 +85,7 @@ export default function Solver() {
     }
 
     return (
-        <div id="solver">
+        <div className="ps-2" id="solver">
             <div id="previous-info">
                 <Container fluid><Row><Col xs={12} md={8} lg={6}>
                 <Table striped>
