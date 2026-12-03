@@ -77,7 +77,7 @@ export default function Solver() {
     return (
         <div id="solver">
             <div id="previous-info">
-                <Table striped bordered>
+                <Table striped>
                     <thead>
                         <th>Day</th>
                         <th>Summary</th>
@@ -92,8 +92,9 @@ export default function Solver() {
                     <Modal.Body><NewInfo gameID={gameID} players={players} onSubmit={handleNewInfo} /></Modal.Body>
                 </Modal>
             </div>
+            <hr />
             <div id="conclusions">
-                <Button variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
+                <Button className="mb-2" variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
                 {calculated ? <GamestateDisplay data={data} players={players} /> : <div>{error}</div>}
             </div>
         </div>
