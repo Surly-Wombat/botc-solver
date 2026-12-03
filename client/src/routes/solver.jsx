@@ -6,6 +6,10 @@ import Modal from 'react-bootstrap/Modal';
 import Table from 'react-bootstrap/Table';
 import Spinner from 'react-bootstrap/Spinner';
 
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+
 import InfoDisplay from '../components/info-display';
 import NewInfo from '../components/new-info';
 import GamestateDisplay from '../components/gamestate-display';
@@ -83,6 +87,7 @@ export default function Solver() {
     return (
         <div id="solver">
             <div id="previous-info">
+                <Container fluid><Row><Col xs={12} md={8} lg={6}>
                 <Table striped>
                     <thead>
                         <th>Day</th>
@@ -91,6 +96,7 @@ export default function Solver() {
                     </thead>
                     <tbody>{renderInfo(info)}</tbody>
                 </Table>
+                </Col></Row></Container>
                 <Button variant="secondary" onClick={() => setShow(true)}>+ Add New Info</Button>
 
                 <Modal show={show} onHide={() => setShow(false)} centered scrollable animation={false} size="lg" backdrop="static">
@@ -102,7 +108,9 @@ export default function Solver() {
             <div id="conclusions">
                 <Button className="mb-2" variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button><br />
                 {showSpinner ? <Spinner animation="border" role="status" /> : <></>}
-                {calculated ? <GamestateDisplay data={data} players={players} /> : <div>{error}</div>}
+                <Container fluid><Row><Col id="accordion-container" xs={12} md={8} lg={6}>
+                    {calculated ? <GamestateDisplay data={data} players={players} /> : <div>{error}</div>}
+                </Col></Row></Container>
             </div>
         </div>
     )

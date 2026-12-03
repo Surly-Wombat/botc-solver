@@ -5,7 +5,24 @@
 }
 
 #content {
-    min-height: 95vh;
+    height: 95vh;
+}
+
+tbody {
+    display: block;
+    max-height: 35vh;
+    overflow-y: auto;
+}
+
+thead, tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+#accordion-container {
+    overflow-y: scroll;
+    max-height: 40vh;
 }
 
 .fa-trash-can {
