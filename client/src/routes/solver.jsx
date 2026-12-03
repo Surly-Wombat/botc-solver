@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
+import Table from 'react-bootstrap/Table';
 
 import InfoDisplay from '../components/info-display';
 import NewInfo from '../components/new-info';
@@ -19,6 +20,7 @@ export default function Solver() {
 
     const [data, setData] = useState({});
     const [calculated, setCalculated] = useState(false);
+    const [error, setError] = useState('');
 
     function renderInfo(info) {
         const res = [];
@@ -46,6 +48,9 @@ export default function Solver() {
     }
 
     async function getGamestates() {
+        setCalculated(false);
+        setError('');
+
         try {
             const request = {
                 method: 'GET',
@@ -58,29 +63,28 @@ export default function Solver() {
             console.log(response);
             const responseData = await response.json();
             if(response.status == 200) {
-                console.log("yay");
                 setData(responseData);
                 setCalculated(true);
             } else {
-                console.log("darn");
-                setCalculated(false);
+                setError(typeof responseData === 'string' ? responseData : responseData.message || 'An error occurred while calculating gamestates.');
             }
         } catch(err) {
             console.error(`Error getting gamestates: ${err}`);
+            setError('Unable to communicate with the server. Please try again.');
         }
     }
 
     return (
         <div id="solver">
             <div id="previous-info">
-                <table>
+                <Table striped bordered>
                     <thead>
                         <th>Day</th>
                         <th>Summary</th>
                         <th> </th>
                     </thead>
                     <tbody>{renderInfo(info)}</tbody>
-                </table>
+                </Table>
                 <Button variant="secondary" onClick={() => setShow(true)}>+ Add New Info</Button>
 
                 <Modal show={show} onHide={() => setShow(false)} centered scrollable animation={false} size="lg" backdrop="static">
@@ -90,7 +94,7 @@ export default function Solver() {
             </div>
             <div id="conclusions">
                 <Button variant="primary" onClick={getGamestates}>Calculate possible gamestates</Button>
-                {calculated ? <GamestateDisplay data={data} players={players} /> : <></>}
+                {calculated ? <GamestateDisplay data={data} players={players} /> : <div>{error}</div>}
             </div>
         </div>
     )
