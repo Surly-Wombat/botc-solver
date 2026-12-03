@@ -44,7 +44,7 @@ export default function RoleInfo({ players, onChange }) {
             case "chef":
                 return <Chef onChange={handleInfoChange} />
             case "empath":
-                return <Empath onChange={handleInfoChange} />
+                return <Empath players={players} onChange={handleInfoChange} />
             case "fortune-teller":
                 return <FortuneTeller players={players} onChange={handleInfoChange} />
             case "undertaker":

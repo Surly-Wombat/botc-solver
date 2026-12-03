@@ -46,12 +46,14 @@ public class InfoTranslator {
 			if(infoLimitation == null) return null;
 			PlayerRoleConstraint drunk = new PlayerRoleConstraint(0, Role.DRUNK);
 			return Limitation.any(infoLimitation, drunk.getLimitation(handler));
-		} else if(type == InfoType.EXECUTION) { // player was not demon OR scarlet woman exists
+		} else if(type == InfoType.EXECUTION) { // player was not saint AND (player was not demon OR scarlet woman exists)
 			int player = Integer.parseInt((String) info.getDetails().get("player"));
 			
 			PlayerNotRoleConstraint notDemon = new PlayerNotRoleConstraint(player, Role.IMP);
 			RoleExistsConstraint scarletWoman = new RoleExistsConstraint(Role.SCARLET_WOMAN);
-			return Limitation.any(notDemon.getLimitation(handler), scarletWoman.getLimitation(handler));
+			
+			Limitation notSaint = (new PlayerNotRoleConstraint(player, Role.SAINT)).getLimitation(handler);
+			return Limitation.all(notSaint, Limitation.any(notDemon.getLimitation(handler), scarletWoman.getLimitation(handler)));
 		} else if(type == InfoType.DEATH) {
 			return null;
 		} else if(type == InfoType.NO_DEATH) { // soldier exists OR monk exists
