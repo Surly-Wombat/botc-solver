@@ -5,7 +5,6 @@ import com.microsoft.z3.Solver;
 import com.cs2.g3.botc_solver.enums.Role;
 import com.cs2.g3.botc_solver.enums.RoleType;
 import com.cs2.g3.botc_solver.solver.GameState;
-import com.cs2.g3.botc_solver.solver.Information;
 import com.cs2.g3.botc_solver.solver.Limitation;
 import com.cs2.g3.botc_solver.solver.constraint_translation.GameSolver;
 import com.microsoft.z3.BoolExpr;
@@ -151,11 +150,6 @@ public final class GameHandler implements AutoCloseable {
         Objects.requireNonNull(limitation, "limitation");
         gameSolver.addConstraint(toExpression(limitation));
         limitations.add(limitation);
-    }
-
-    public void addInfo(Information information) {
-        Objects.requireNonNull(information, "information");
-        addLimitation(information.getLimitation());
     }
     
     public Limitation playerHasRole(int playerIndex, Role role) {
