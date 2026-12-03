@@ -89,7 +89,9 @@ public class InfoTranslator {
 				RoleExistsConstraint scarletWoman = new RoleExistsConstraint(Role.SCARLET_WOMAN);
 				
 				Limitation transferred = Limitation.all(wasImp.getLimitation(handler), scarletWoman.getLimitation(handler));
-				return Limitation.any(wasRecluse.getLimitation(handler), transferred);
+				
+				Limitation isSlayer = (new PlayerRoleConstraint(slayer, Role.SLAYER)).getLimitation(handler);
+				return Limitation.all(isSlayer, Limitation.any(wasRecluse.getLimitation(handler), transferred));
 			} else { // slayer is not slayer OR target is not demon
 				PlayerNotRoleConstraint notSlayer = new PlayerNotRoleConstraint(slayer, Role.SLAYER);
 				PlayerNotRoleConstraint notDemon = new PlayerNotRoleConstraint(target, Role.IMP);
